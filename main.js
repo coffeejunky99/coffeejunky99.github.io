@@ -1,98 +1,100 @@
 (() => {
   'use strict';
 
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-
-  function setupNavigation() {
-    const nav = $('#nav');
-    const toggle = $('#navToggle');
-    const links = $('#navLinks');
-    if (!nav || !toggle || !links) return;
-
-    const closeMenu = () => {
-      links.classList.remove('is-open');
-      toggle.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'メニューを開く');
-      document.body.classList.remove('menu-open');
-    };
-    toggle.addEventListener('click', () => {
-      const open = !links.classList.contains('is-open');
-      links.classList.toggle('is-open', open);
-      toggle.classList.toggle('is-open', open);
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = window.matchMedia('(max-width: 42rem)');
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('navLinks');
+  if (toggle && nav) {
+    document.documentElement.classList.add('has-js');
+    const setMenu = (open, returnFocus = false) => {
+      nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-      document.body.classList.toggle('menu-open', open);
-    });
-    $$('a', links).forEach((link) => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
-    window.addEventListener('scroll', () => nav.classList.toggle('is-scrolled', window.scrollY > 24), { passive: true });
-
-    const navLinks = $$('a', links);
-    const sections = $$('main section[id], footer[id]');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => link.classList.toggle('is-active', link.hash === `#${entry.target.id}`));
-      });
-    }, { rootMargin: '-42% 0px -50% 0px' });
-    sections.forEach((section) => observer.observe(section));
-  }
-
-  function setupReveals() {
-    const items = $$('.reveal');
-    if (!('IntersectionObserver' in window)) return items.forEach((item) => item.classList.add('is-visible'));
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-    }), { threshold: 0.12 });
-    items.forEach((item) => observer.observe(item));
-  }
-
-  function setupCarousel() {
-    const carousel = $('.works__carousel');
-    const dots = $('.works__dots');
-    const counter = $('.works__counter b');
-    const template = $('#workCardTemplate');
-    if (!carousel || !dots || !counter || !template) return;
-    const projects = [
-      { type: 'REAL-TIME GAME / 2026', title: 'Cebu Conquest', description: 'セブ島を舞台にしたリアルタイム領土争奪ゲーム。4人チームで開発し、フロントエンド、ゲーム画面、UI実装を担当。', stack: ['Phaser', 'React', 'TypeScript', 'Socket.IO', 'Node.js'], visual: 'conquest', status: 'TEAM PROJECT' },
-      { type: 'WEB APPLICATION / 2025', title: 'Cebu Coffee', description: 'セブ島のカフェを探索・レビューするWebアプリケーション。PHPとMySQLを使用して設計・開発。', stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'], visual: 'coffee', status: 'WEB APPLICATION' },
-      { type: 'IN PROGRESS', title: 'Next Project', description: '次のアイデアを、丁寧に育てています。詳細はもう少しだけお待ちください。', stack: ['Coming soon'], visual: 'next', status: 'COMING SOON' }
-    ];
-    let active = 0;
-    const cards = projects.map((project, index) => {
-      const fragment = template.content.cloneNode(true);
-      const card = $('.work-card', fragment);
-      card.dataset.index = String(index);
-      card.classList.add(`work-card--${project.visual}`);
-      card.setAttribute('aria-label', `${project.title}、${index + 1}件目`);
-      $('.work-card__number', card).textContent = String(index + 1).padStart(2, '0');
-      $('.work-card__type', card).textContent = project.type;
-      $('h3', card).textContent = project.title;
-      $('.work-card__description', card).textContent = project.description;
-      $('.work-card__status', card).textContent = project.status;
-      project.stack.forEach((tech) => { const tag = document.createElement('span'); tag.textContent = tech; $('.work-card__stack', card).append(tag); });
-      carousel.append(card);
-      const dot = document.createElement('button');
-      dot.type = 'button'; dot.setAttribute('role', 'tab'); dot.setAttribute('aria-label', `${project.title}を表示`);
-      dot.addEventListener('click', () => goTo(index)); dots.append(dot);
-      return card;
-    });
-    const update = () => {
-      cards.forEach((card, index) => card.classList.toggle('is-active', index === active));
-      $$('button', dots).forEach((dot, index) => { dot.classList.toggle('is-active', index === active); dot.setAttribute('aria-selected', String(index === active)); });
-      counter.textContent = String(active + 1).padStart(2, '0');
+      if (returnFocus) toggle.focus();
     };
-    const goTo = (index) => { active = (index + projects.length) % projects.length; cards[active].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); update(); };
-    $('.carousel-button--prev')?.addEventListener('click', () => goTo(active - 1));
-    $('.carousel-button--next')?.addEventListener('click', () => goTo(active + 1));
-    carousel.addEventListener('keydown', (event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); } if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); } });
-    let scrollTimer;
-    carousel.addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = window.setTimeout(() => { const center = carousel.scrollLeft + carousel.clientWidth / 2; active = cards.reduce((closest, card, index) => Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) < Math.abs(cards[closest].offsetLeft + cards[closest].offsetWidth / 2 - center) ? index : closest, active); update(); }, 90); }, { passive: true });
-    update();
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setMenu(false, true);
+    });
+    compact.addEventListener?.('change', () => setMenu(false));
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    links.forEach((link) => link.addEventListener('click', () => {
+      if (!compact.matches || toggle.getAttribute('aria-expanded') !== 'true') return;
+      setMenu(false);
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    }));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (!visible) return;
+        links.forEach((link) => {
+          if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-24% 0px -63% 0px' });
+      document.querySelectorAll('main section[id], footer[id]').forEach((section) => observer.observe(section));
+    }
   }
-  setupNavigation();
-  setupReveals();
-  setupCarousel();
+
+  const track = document.getElementById('workTrack');
+  const controls = document.getElementById('workControls');
+  if (!track || !controls) return;
+  const cards = [...track.querySelectorAll('.work-card')];
+  const dots = [...controls.querySelectorAll('.works__dots button')];
+  const count = document.querySelector('#workCounter strong');
+  if (cards.length === 0 || dots.length !== cards.length || !count) return;
+  controls.hidden = false;
+  let active = 0, driving = false, timer;
+  const render = (i) => {
+    active = i;
+    cards.forEach((card, idx) => card.classList.toggle('is-current', idx === i));
+    dots.forEach((dot, idx) => dot.setAttribute('aria-pressed', String(idx === i)));
+    count.textContent = String(i + 1).padStart(2, '0');
+  };
+  const maxLeft = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const offsets = () => cards.map((card) => Math.min(maxLeft(), card.offsetLeft - cards[0].offsetLeft));
+  const select = (i, instant = false) => {
+    const next = (i + cards.length) % cards.length;
+    driving = true;
+    window.clearTimeout(timer);
+    render(next);
+    track.scrollTo({ left: offsets()[next], behavior: instant || motion.matches ? 'instant' : 'smooth' });
+    timer = window.setTimeout(() => { driving = false; }, 350);
+  };
+  const clearDrive = () => { window.clearTimeout(timer); driving = false; };
+  dots.forEach((dot, i) => dot.addEventListener('click', () => select(i)));
+  document.getElementById('workPrev')?.addEventListener('click', () => select(active - 1));
+  document.getElementById('workNext')?.addEventListener('click', () => select(active + 1));
+  track.addEventListener('keydown', (event) => {
+    if (event.target !== track) return;
+    const destinations = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: cards.length - 1 };
+    if (!(event.key in destinations)) return;
+    event.preventDefault();
+    select(destinations[event.key]);
+  });
+  track.addEventListener('pointerdown', clearDrive, { passive: true });
+  track.addEventListener('wheel', clearDrive, { passive: true });
+  track.addEventListener('scroll', () => {
+    if (driving) {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { driving = false; }, 130);
+      return;
+    }
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const left = track.scrollLeft;
+      const stops = offsets();
+      if (left >= maxLeft() - 2) render(cards.length - 1);
+      else render(stops.reduce((best, stop, i) => Math.abs(stop - left) < Math.abs(stops[best] - left) ? i : best, 0));
+    }, 100);
+  }, { passive: true });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => select(active, true)).observe(track);
+  }
+  render(0);
 })();
