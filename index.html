@@ -1,217 +1,119 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Akira Hataのポートフォリオ。Web開発、AI、デジタルマーケティング、コーヒーに関する制作と活動を紹介します。"
-    />
-    <meta name="theme-color" content="#0d0d0d" />
-    <meta property="og:title" content="Akira Hata | CoffeeJunky99" />
-    <meta property="og:description" content="Web development, AI, digital marketing, and coffee." />
-    <meta property="og:type" content="website" />
-    <title>Akira Hata | CoffeeJunky99</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css?v=20260712-1" />
-  </head>
-  <body>
-    <header class="site-header">
-      <nav class="nav" id="nav" aria-label="メインナビゲーション">
-        <div class="nav__inner">
-          <a href="#home" class="nav__logo" aria-label="ホームへ戻る">
-            <img src="assets/icons/git_icon.PNG" alt="Akira Hata" width="48" height="48" />
-          </a>
-          <button
-            class="nav__toggle"
-            id="navToggle"
-            type="button"
-            aria-label="メニューを開く"
-            aria-controls="navLinks"
-            aria-expanded="false"
-          >
-            <span></span><span></span>
-          </button>
-          <ul class="nav__links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#works">Works</a></li>
-            <li><a href="#interests">Interests</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero" id="home" aria-labelledby="hero-title">
-        <div class="hero__glow hero__glow--orange" aria-hidden="true"></div>
-        <div class="hero__glow hero__glow--green" aria-hidden="true"></div>
-        <div class="container hero__content reveal">
-          <p class="eyebrow"><span></span> PORTFOLIO / 2026</p>
-          <h1 id="hero-title">AKIRA <strong>HATA</strong></h1>
-          <p class="hero__brand">COFFEEJUNKY<span>99</span></p>
-          <p class="hero__lead">
-            Developer, marketer and coffee explorer.<br />Building digital experiences with
-            technology, curiosity and taste.
-          </p>
-          <p class="hero__jp">技術と好奇心、そして一杯のコーヒーから、心に残る体験をつくります。</p>
-          <div class="hero__actions">
-            <a class="button button--primary" href="#works"
-              >View Projects <span aria-hidden="true">↗</span></a
-            >
-            <a class="button button--secondary" href="#about">About Me</a>
-          </div>
-        </div>
-        <a class="hero__scroll" href="#about"
-          ><span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i
-        ></a>
-      </section>
-
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="container about__grid reveal">
-          <div class="portrait" aria-label="Akira Hataのポートレート。現在準備中です。">
-            <!-- 写真を追加する場合は、この要素内に img を配置してください。 -->
-            <div class="portrait__orb" aria-hidden="true"></div>
-            <p>PORTRAIT</p>
-            <strong>COMING<br />SOON</strong>
-            <span>AKIRA HATA / 01</span>
-          </div>
-          <div class="about__content">
-            <p class="eyebrow"><span></span> ABOUT ME</p>
-            <h2 id="about-title">A different path,<br /><em>one clear direction.</em></h2>
-            <p>
-              北海道出身。薬学部卒業後にキャリアチェンジを決意し、フィリピン・セブ島でWeb開発を学びました。異なる領域で培った視点を生かし、使う人の体験に向き合うものづくりを続けています。
-            </p>
-            <p>
-              スペシャルティコーヒー、筋トレ、旅行が好き。技術や制作物、日々の発見を発信しています。
-            </p>
-            <div class="skill-tags" aria-label="スキル">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span
-              ><span>React</span><span>PHP</span><span>MySQL</span><span>Node.js</span
-              ><span>Phaser</span><span>Git</span><span>AI Tools</span
-              ><span>Digital Marketing</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section works" id="works" aria-labelledby="works-title">
-        <div class="container reveal">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow"><span></span> SELECTED WORKS</p>
-              <h2 id="works-title">Things I’ve built.</h2>
-            </div>
-            <p>学びとチームワークから生まれた、<br />現在進行形のプロジェクト。</p>
-          </div>
-        </div>
-        <div class="works__stage reveal">
-          <button
-            class="carousel-button carousel-button--prev"
-            type="button"
-            aria-label="前のプロジェクト"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-          </button>
-          <div
-            class="works__carousel"
-            tabindex="0"
-            aria-label="制作物カルーセル。左右矢印キーでも操作できます。"
-          ></div>
-          <button
-            class="carousel-button carousel-button--next"
-            type="button"
-            aria-label="次のプロジェクト"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-          </button>
-        </div>
-        <div class="container works__footer reveal">
-          <div class="works__dots" role="tablist" aria-label="プロジェクトを選択"></div>
-          <p class="works__counter" aria-live="polite"><b>01</b><span>/ 03</span></p>
-        </div>
-      </section>
-
-      <section class="section interests" id="interests" aria-labelledby="interests-title">
-        <div class="container reveal">
-          <p class="eyebrow"><span></span> BEYOND THE SCREEN</p>
-          <h2 id="interests-title">Interests that<br />keep me curious.</h2>
-          <div class="interests__grid">
-            <article class="interest-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 8h13a3 3 0 0 1 0 6h-1" />
-                <path d="M4 8v8a4 4 0 0 0 4 4h5a4 4 0 0 0 4-4V8M8 4v2m4-2v2" />
-              </svg>
-              <h3>Coffee</h3>
-              <p>嫌い。ただ、美味しい液体を求めているだけです。</p>
-            </article>
-            <article class="interest-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m6 7 3 3m6-3-3 3M5 19l5-5m4 0 5 5M3 12h18" />
-                <path d="M7 6h10v4H7z" />
-              </svg>
-              <h3>Fitness</h3>
-              <p>ウォーキングと筋トレ。身体を動かすことが思考を整えます。</p>
-            </article>
-            <article class="interest-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 3h18v4H3zM5 7v8a7 7 0 0 0 14 0V7M12 15v6" />
-              </svg>
-              <h3>Food</h3>
-              <p>料理も外食も。旅先では未知の味に出会いに行きます。</p>
-            </article>
-            <article class="interest-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 3h12v7a6 6 0 0 1-12 0V3Z" />
-                <path d="M6 5H4a2 2 0 0 0 0 4h2m12-4h2a2 2 0 0 1 0 4h-2M9 21h6m-3-5v5" />
-              </svg>
-              <h3>Fighters</h3>
-              <p>北海道日本ハムファイターズを応援。F Villageは家も同然です。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer" id="contact">
-      <div class="container footer__inner reveal">
-        <p class="eyebrow"><span></span> GET IN TOUCH</p>
-        <h2>Let’s build something<br /><em>meaningful.</em></h2>
-        <p class="footer__lead">Technology, marketing, coffee and the next idea.</p>
-        <div class="footer__links">
-          <a href="https://github.com/coffeejunky99" target="_blank" rel="noopener noreferrer"
-            >GitHub <span>↗</span></a
-          ><a href="https://note.com/coffeejunky" target="_blank" rel="noopener noreferrer"
-            >note <span>↗</span></a
-          ><a href="mailto:akira.hata.work@gmail.com"
-            >>Contact <span>↗</span></a>
-        </div>
-        <div class="footer__bottom">
-          <p>© 2026 Akira Hata. Built with curiosity and coffee.</p>
-          <a href="#home">BACK TO TOP ↑</a>
-        </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="畑 明良（CoffeeJunky99）のポートフォリオ。マーケティングの仕事、セブで作ったゲームとWebサイト、仕事中に飲むコーヒー。">
+  <title>畑 明良 | CoffeeJunky99</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css?v=drop-only">
+  <script src="main.js?v=drop-only" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へスキップ</a>
+<header class="mast wrap">
+  <a class="brand" href="#home"><img src="assets/mark.svg" width="26" height="26" alt="">CoffeeJunky99</a>
+  <nav aria-label="サイト内"><a href="#work">仕事</a><a href="#projects">制作</a><a href="#coffee">コーヒー</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero wrap" id="home" aria-labelledby="name">
+    <div class="hero-copy">
+      <p class="index"><span class="registration" aria-hidden="true"></span> COFFEEJUNKY99</p>
+      <h1 id="name"><span lang="en">Akira Hata<span class="period">.</span></span><small>畑 明良</small></h1>
+      <p class="role">マーケティング</p>
+      <p class="introduction">Web広告の運用や、サイトの分析をしています。<br>机の上には、コーヒーとセブの地図。</p>
+      <a class="button-dark" href="#projects">セブで作ったものを見る</a>
+    </div>
+    <figure class="hero-figure" aria-labelledby="instrument-caption">
+      <div class="instrument">
+        <span class="instrument-label">BREW / 19.8</span><span class="instrument-scale" aria-hidden="true">84°C</span>
+        <svg viewBox="0 0 500 450" aria-hidden="true">
+          <defs>
+            <radialGradient id="glass"><stop stop-color="#2d2d2b"/><stop offset=".74" stop-color="#202020"/><stop offset="1" stop-color="#141414"/></radialGradient>
+            <linearGradient id="alloy" x2="100%" y2="100%"><stop stop-color="#e9e9e5"/><stop offset=".46" stop-color="#c7c8c3"/><stop offset=".8" stop-color="#fafaf6"/><stop offset="1" stop-color="#a7a8a5"/></linearGradient>
+            <radialGradient id="shadow"><stop offset=".70" stop-color="#232321" stop-opacity=".24"/><stop offset="1" stop-color="#232321" stop-opacity="0"/></radialGradient>
+            <pattern id="pixels" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#eee" opacity=".40"/></pattern>
+          </defs>
+          <g stroke="#d3d4d0" fill="none"><path d="M250 28v394M53 225h394" stroke-dasharray="3 5"/><circle cx="250" cy="225" r="191"/><circle cx="250" cy="225" r="178" stroke-dasharray="1 6"/></g>
+          <ellipse cx="259" cy="239" rx="190" ry="184" fill="url(#shadow)"/>
+          <circle cx="250" cy="225" r="159" fill="url(#alloy)" stroke="#aaa"/>
+          <circle cx="250" cy="225" r="150" fill="none" stroke="#4b4c49" opacity=".32" stroke-dasharray="1 3.45" stroke-width="7"/>
+          <circle cx="250" cy="225" r="139" fill="#555653" stroke="#fff"/>
+          <circle cx="250" cy="225" r="134" fill="url(#glass)" stroke="#111"/>
+          <circle cx="250" cy="225" r="119" fill="none" stroke="#727370" stroke-dasharray="1 5" stroke-width="4"/>
+          <circle cx="250" cy="225" r="98" fill="none" stroke="#444541"/>
+          <path d="M272 125a102 102 0 0 1 72 65" fill="none" stroke="#fc673e" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="250" cy="225" r="73" fill="url(#pixels)"/>
+          <ellipse cx="250" cy="224" rx="53" ry="51" fill="#202020"/>
+          <g fill="none" stroke="#eaeae7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M226 192h48l-13 25h-22zM232 220h36"/>
+            <path d="M230 229h39v17a12 12 0 0 1-12 12h-15a12 12 0 0 1-12-12zM269 232h4a6 6 0 0 1 0 12h-4"/>
+            <path d="m238 198 6 12m6-12v12m12-12-6 12" stroke-width="1.5" opacity=".75"/>
+          </g>
+          <path class="brew-drop" d="M250 223v3" fill="none" stroke="#fc673e" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#eaeae7"><circle cx="250" cy="107" r="2.7"/><circle cx="368" cy="225" r="2.7"/><circle cx="250" cy="343" r="2.7"/><circle cx="132" cy="225" r="2.7"/></g>
+        </svg>
+        <span class="instrument-bottom">COFFEE / EVERY WORKDAY</span>
       </div>
-    </footer>
-    <template id="workCardTemplate">
-      <article class="work-card" role="group">
-        <div class="work-card__visual">
-          <span class="work-card__number"></span
-          ><span class="work-card__mark" aria-hidden="true"></span>
+      <figcaption id="instrument-caption"><span>仕事の日は、豆19.8 gで淹れています。</span><a href="#coffee">抽出メモを見る</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="desk-section wrap" aria-labelledby="desk-title">
+    <div class="desk-header"><p class="index">THE DESK</p><h2 id="desk-title">机の引き出し</h2><p>地図やメモ、名刺が入っています。</p></div>
+    <details class="desk-drawer">
+      <summary>
+        <span class="drawer-grip" aria-hidden="true"></span>
+        <span class="drawer-state"><span class="drawer-closed">引き出しを開ける</span><span class="drawer-open">引き出しを閉じる</span></span>
+        <span class="drawer-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="drawer-body">
+        <p class="drawer-how" id="search-how">カーソルや指でなぞった場所に光が当たります。気になるものを選んでみてください。</p>
+        <div class="search-scene" id="search-scene" role="group" aria-label="引き出しの中身" aria-describedby="search-how">
+      <a class="thing one" href="#work-conquest" data-name="セブの地図：Cebu Conquest">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 17l16-7 20 8 17-7v37l-17 7-20-8-16 7zM22 10v37m20-29v37M11 34l12-7 15 9 13-10" /><circle cx="51" cy="26" r="2.5" class="signal"/></svg>
+        <span class="object-type">地図</span><span class="object-name">Cebu Conquest</span>
+      </a>
+      <a class="thing two" href="#work-coffee" data-name="カフェガイド：Cebu Coffee">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 33h35v5a13 13 0 0 1-13 13h-9a13 13 0 0 1-13-13zm35 3h7a5 5 0 0 1 0 10h-7M7 56h48"/><path d="M25 63v-2m7 2v-2m7 2v-2M23 24c-5-4 5-5 0-10m10 10c-5-4 5-5 0-10" /></svg>
+        <span class="object-type">カフェガイド</span><span class="object-name">Cebu Coffee</span>
+      </a>
+      <a class="thing three" href="#coffee" data-name="コーヒーの抽出メモ：仕事中のコーヒー">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="15" y="9" width="34" height="47" rx="2"/><path d="M22 20h20M22 26h13m-13 6h10"/><path class="signal" d="M35 42c0-2 3-5 3-5s3 3 3 5a3 3 0 1 1-6 0Z"/></svg>
+        <span class="object-type">抽出メモ</span><span class="object-name">仕事中のコーヒー</span>
+      </a>
+      <a class="thing four" href="#work" data-name="名刺：マーケティング">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="16" width="54" height="33" rx="3"/><circle cx="18" cy="29" r="4"/><path d="M12 39c2-5 10-5 12 0m7-12h19m-19 7h14m-14 6h8"/></svg>
+        <span class="object-type">名刺</span><span class="object-name">マーケティング</span>
+      </a>
         </div>
-        <div class="work-card__body">
-          <p class="work-card__type"></p>
-          <h3></h3>
-          <p class="work-card__description"></p>
-          <div class="work-card__stack"></div>
-          <span class="work-card__status"></span>
-        </div>
-      </article>
-    </template>
-    <script src="main.js?v=20260712-1"></script>
-  </body>
-</html>
+        <p class="drawer-status" id="search-result" aria-hidden="true">気になるものを選ぶと、詳しい内容が見られます。</p>
+      </div>
+    </details>
+  </section>
+  <div class="wrap">
+<section id="work" class="section" tabindex="-1" aria-labelledby="work-title"><header id="about"><p class="index">MARKETING</p><h2 id="work-title">仕事のこと</h2></header><dl class="work-list"><div><dt>広告・Web</dt><dd>Web広告の運用と、GA4を使ったサイトの分析。</dd></div><div><dt>展示会</dt><dd>展示会に関する業務も担当しています。</dd></div><div><dt>顧客情報</dt><dd>SalesforceやAccount Engagementを使い、顧客情報を管理しています。</dd></div></dl></section>
+<section id="works" class="works" aria-labelledby="works-title"><header class="works-title" id="projects" tabindex="-1"><p class="index">PERSONAL PROJECTS / CEBU</p><h2 id="works-title">セブで作ったもの</h2></header>
+<article class="case" id="work-conquest" tabindex="-1"><div><p class="index">GAME / TEAM OF FOUR</p><h3>Cebu Conquest</h3><p>セブの街を舞台に、4人で作った2Dゲームです。</p><dl class="meta"><div><dt>担当</dt><dd>ゲームの実装とマップ制作</dd></div><div><dt>技術</dt><dd>Phaser、Tiled</dd></div></dl><a class="source" href="https://note.com/coffeejunky/n/n10a713b0d78a">制作記録を読む</a></div><figure class="case-figure">
+<div class="city-study"><p aria-hidden="true">CEBU / CITY STUDY</p>
+<svg viewBox="0 0 600 180" aria-hidden="true" preserveAspectRatio="none"><path fill="#e0e0dc" d="M420 0H600V180H360l39-43-30-47 63-48z"/><path fill="none" stroke="#93938e" d="M0 128L112 72l86 50 44-15 62 29 69-46M72 0l40 72-6 83M238 0l-19 60 23 47-25 73M352 0l-12 57 33 33-17 90"/><path fill="none" stroke="#d74c2e" stroke-width="3" stroke-dasharray="4 7" d="M112 72l86 50 44-15 62 29 69-46"/><g fill="#d74c2e" stroke="#fff" stroke-width="2"><circle cx="112" cy="72" r="7"/><circle cx="242" cy="107" r="7"/><circle cx="373" cy="90" r="7"/></g></svg>
+<ol><li>IT Park</li><li>Magellan’s Cross</li><li>Carbon Market</li></ol></div>
+<figcaption><span>ゲームに登場するセブの名所</span><span>位置関係を簡略化した図</span></figcaption></figure></article>
+<article class="case" id="work-coffee" tabindex="-1"><div><p class="index">WEB / CAFÉ GUIDE</p><h3>Cebu Coffee</h3><p>セブのカフェを探せるサイトです。口コミを読んだり、気になる店を保存したりできます。</p><dl class="meta"><div><dt>担当</dt><dd>カフェ検索、口コミ、お気に入り登録の実装</dd></div><div><dt>技術</dt><dd>PHP、MySQL</dd></div></dl><a class="source" href="https://github.com/coffeejunky99/Cebu-Coffee">ソースコードを見る</a></div><figure class="case-figure"><div class="sequence"><p class="art-kicker">CEBU COFFEE</p><ol aria-label="サイトの使い方"><li>店を探す</li><li>口コミを読む</li><li>気になる店を保存する</li></ol><p class="sequence-mark">検索 / 口コミ / お気に入り</p></div><figcaption>カフェを探して保存するまでの流れ</figcaption></figure></article>
+</section>
+  </div>
+  <section class="coffee wrap" id="coffee" tabindex="-1" aria-labelledby="coffee-title">
+    <div class="coffee-copy" id="interests">
+      <p class="index">DAILY BREW</p>
+      <h2 id="coffee-title">仕事中のコーヒー</h2>
+      <p>仕事中に飲むのは、無印良品のミディアムブレンド。仕事に集中したいから、味が気にならず、水みたいにすっと飲めるくらいがちょうどいい。</p>
+    </div>
+    <div class="brew-panel">
+      <div class="panel-head"><p class="index">HAND DRIP</p><span aria-hidden="true" class="registration"></span></div>
+      <dl class="spec"><div><dt>豆</dt><dd>19.8 <small>g</small></dd></div><div><dt>湯量</dt><dd>350 <small>g</small></dd></div><div><dt>湯温</dt><dd>84 <small>℃</small></dd></div><div><dt>抽出時間</dt><dd>2:30</dd></div></dl>
+      <details class="brew-detail"><summary>なぜ19.8 g？</summary><p>欠点豆を念入りに取り除いてから、豆の量を変えて淹れ比べました。いちばん好みだったのが19.8 gです。</p></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot" id="contact"><strong>畑 明良 / CoffeeJunky99</strong><nav aria-label="外部リンク"><a href="https://note.com/coffeejunky">note</a><a href="https://github.com/coffeejunky99">GitHub</a><a href="mailto:akira.hata.work@gmail.com">メール</a></nav></footer></body></html>

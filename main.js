@@ -1,98 +1,127 @@
-(() => {
-  'use strict';
-
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-
-  function setupNavigation() {
-    const nav = $('#nav');
-    const toggle = $('#navToggle');
-    const links = $('#navLinks');
-    if (!nav || !toggle || !links) return;
-
-    const closeMenu = () => {
-      links.classList.remove('is-open');
-      toggle.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'メニューを開く');
-      document.body.classList.remove('menu-open');
-    };
-    toggle.addEventListener('click', () => {
-      const open = !links.classList.contains('is-open');
-      links.classList.toggle('is-open', open);
-      toggle.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-      document.body.classList.toggle('menu-open', open);
-    });
-    $$('a', links).forEach((link) => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
-    window.addEventListener('scroll', () => nav.classList.toggle('is-scrolled', window.scrollY > 24), { passive: true });
-
-    const navLinks = $$('a', links);
-    const sections = $$('main section[id], footer[id]');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => link.classList.toggle('is-active', link.hash === `#${entry.target.id}`));
-      });
-    }, { rootMargin: '-42% 0px -50% 0px' });
-    sections.forEach((section) => observer.observe(section));
+const sectionLinks = [...document.querySelectorAll(".mast nav a")];
+function markSection() {
+  for (const link of sectionLinks) {
+    if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   }
+}
+window.addEventListener("hashchange", markSection);
+markSection();
 
-  function setupReveals() {
-    const items = $$('.reveal');
-    if (!('IntersectionObserver' in window)) return items.forEach((item) => item.classList.add('is-visible'));
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-    }), { threshold: 0.12 });
-    items.forEach((item) => observer.observe(item));
-  }
+const drawer = document.querySelector(".desk-drawer");
+const scene = drawer.querySelector(".search-scene");
+const statusLine = drawer.querySelector(".drawer-status");
+const items = [...scene.querySelectorAll(".thing")];
+const defaultStatus = statusLine.textContent;
+let press = null;
+let suppressUntil = 0;
 
-  function setupCarousel() {
-    const carousel = $('.works__carousel');
-    const dots = $('.works__dots');
-    const counter = $('.works__counter b');
-    const template = $('#workCardTemplate');
-    if (!carousel || !dots || !counter || !template) return;
-    const projects = [
-      { type: 'REAL-TIME GAME / 2026', title: 'Cebu Conquest', description: 'セブ島を舞台にしたリアルタイム領土争奪ゲーム。4人チームで開発し、フロントエンド、ゲーム画面、UI実装を担当。', stack: ['Phaser', 'React', 'TypeScript', 'Socket.IO', 'Node.js'], visual: 'conquest', status: 'TEAM PROJECT' },
-      { type: 'WEB APPLICATION / 2025', title: 'Cebu Coffee', description: 'セブ島のカフェを探索・レビューするWebアプリケーション。PHPとMySQLを使用して設計・開発。', stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'], visual: 'coffee', status: 'WEB APPLICATION' },
-      { type: 'IN PROGRESS', title: 'Next Project', description: '次のアイデアを、丁寧に育てています。詳細はもう少しだけお待ちください。', stack: ['Coming soon'], visual: 'next', status: 'COMING SOON' }
-    ];
-    let active = 0;
-    const cards = projects.map((project, index) => {
-      const fragment = template.content.cloneNode(true);
-      const card = $('.work-card', fragment);
-      card.dataset.index = String(index);
-      card.classList.add(`work-card--${project.visual}`);
-      card.setAttribute('aria-label', `${project.title}、${index + 1}件目`);
-      $('.work-card__number', card).textContent = String(index + 1).padStart(2, '0');
-      $('.work-card__type', card).textContent = project.type;
-      $('h3', card).textContent = project.title;
-      $('.work-card__description', card).textContent = project.description;
-      $('.work-card__status', card).textContent = project.status;
-      project.stack.forEach((tech) => { const tag = document.createElement('span'); tag.textContent = tech; $('.work-card__stack', card).append(tag); });
-      carousel.append(card);
-      const dot = document.createElement('button');
-      dot.type = 'button'; dot.setAttribute('role', 'tab'); dot.setAttribute('aria-label', `${project.title}を表示`);
-      dot.addEventListener('click', () => goTo(index)); dots.append(dot);
-      return card;
-    });
-    const update = () => {
-      cards.forEach((card, index) => card.classList.toggle('is-active', index === active));
-      $$('button', dots).forEach((dot, index) => { dot.classList.toggle('is-active', index === active); dot.setAttribute('aria-selected', String(index === active)); });
-      counter.textContent = String(active + 1).padStart(2, '0');
-    };
-    const goTo = (index) => { active = (index + projects.length) % projects.length; cards[active].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); update(); };
-    $('.carousel-button--prev')?.addEventListener('click', () => goTo(active - 1));
-    $('.carousel-button--next')?.addEventListener('click', () => goTo(active + 1));
-    carousel.addEventListener('keydown', (event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); } if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); } });
-    let scrollTimer;
-    carousel.addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = window.setTimeout(() => { const center = carousel.scrollLeft + carousel.clientWidth / 2; active = cards.reduce((closest, card, index) => Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) < Math.abs(cards[closest].offsetLeft + cards[closest].offsetWidth / 2 - center) ? index : closest, active); update(); }, 90); }, { passive: true });
-    update();
+function highlight(item) {
+  for (const link of items) link.classList.toggle("near", link === item);
+  statusLine.textContent = item ? item.dataset.name : defaultStatus;
+}
+
+function sweep(x, y) {
+  const bounds = scene.getBoundingClientRect();
+  const clamp = (value, max) => Math.max(0, Math.min(max, value));
+  scene.style.setProperty("--sx", `${clamp(x - bounds.left - scene.clientLeft, scene.clientWidth)}px`);
+  scene.style.setProperty("--sy", `${clamp(y - bounds.top - scene.clientTop, scene.clientHeight)}px`);
+  scene.classList.add("search-lit");
+  const hit = document.elementFromPoint(x, y)?.closest(".thing");
+  if (hit && scene.contains(hit)) {
+    highlight(hit);
+    return;
   }
-  setupNavigation();
-  setupReveals();
-  setupCarousel();
-})();
+  let closest = null;
+  let distance = Math.min(57, Math.max(36, bounds.width * .16));
+  for (const item of items) {
+    const box = item.getBoundingClientRect();
+    const next = Math.hypot(box.left + box.width / 2 - x, box.top + box.height / 2 - y);
+    if (next < distance) {
+      distance = next;
+      closest = item;
+    }
+  }
+  highlight(closest);
+}
+
+function samePress(event) {
+  return press && event.pointerId === press.id;
+}
+
+scene.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  suppressUntil = 0;
+  press = { id: event.pointerId, x: event.clientX, y: event.clientY, dragged: false };
+  sweep(event.clientX, event.clientY);
+});
+
+scene.addEventListener("pointermove", (event) => {
+  if (samePress(event) && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 11) {
+    press.dragged = true;
+  }
+  if (event.pointerType === "mouse" || samePress(event)) sweep(event.clientX, event.clientY);
+});
+
+function endPress(event) {
+  if (!samePress(event)) return;
+  const dragged = press.dragged || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 11;
+  suppressUntil = dragged || event.type === "pointercancel" ? performance.now() + 500 : 0;
+  press = null;
+}
+
+window.addEventListener("pointerup", endPress);
+window.addEventListener("pointercancel", endPress);
+scene.addEventListener("dragstart", (event) => event.preventDefault());
+scene.addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "mouse") {
+    scene.classList.remove("search-lit");
+    highlight(null);
+  }
+});
+for (const item of items) {
+  item.addEventListener("focus", () => {
+    const box = item.getBoundingClientRect();
+    sweep(box.left + box.width / 2, box.top + box.height / 2);
+  });
+}
+
+drawer.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  if (scene.contains(link) && (event.detail > 0 || event.pointerType === "touch") && performance.now() < suppressUntil) {
+    event.preventDefault();
+    return;
+  }
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(link.hash.slice(1));
+  section?.focus({ preventScroll: true });
+});
+drawer.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && drawer.open) {
+    event.preventDefault();
+    drawer.open = false;
+    drawer.querySelector("summary").focus();
+  }
+});
+drawer.addEventListener("toggle", () => {
+  if (drawer.open) return;
+  press = null;
+  suppressUntil = 0;
+  highlight(null);
+  scene.classList.remove("search-lit");
+  scene.style.removeProperty("--sx");
+  scene.style.removeProperty("--sy");
+});
+
+const brewDial = document.querySelector(".hero-figure .instrument");
+if (brewDial && "IntersectionObserver" in window &&
+    window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const watchBrew = new IntersectionObserver((entries, observer) => {
+    if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.55)) {
+      brewDial.classList.add("brew-in-view");
+      observer.disconnect();
+    }
+  }, { threshold: 0.55 });
+  watchBrew.observe(brewDial);
+}
